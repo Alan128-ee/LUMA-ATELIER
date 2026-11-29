@@ -8,7 +8,8 @@ import{money}from'../utils/format';
 import type{Category,Material,SortOrder}from'../types';
 interface Filters{category:''|Category;materials:Material[];min:number;max:number}
 const initial:Filters={category:'',materials:[],min:0,max:5000};
-function filtered(f:Filters,q:string){return products.filter(p=>(!f.category||p.category===f.category)&&(!f.materials.length||f.materials.some(m=>p.materials.includes(m)))&&p.price>=f.min&&p.price<=f.max&&p.name.toLowerCase().includes(q.trim().toLowerCase()))}
+const normalizeSearch=(value:string)=>value.trim().toLocaleLowerCase('ru-RU').replaceAll('ё','е');
+function filtered(f:Filters,q:string){const query=normalizeSearch(q);return products.filter(p=>{const searchable=normalizeSearch([p.name,p.category,...p.materials,...p.colors.map(c=>c.name),...p.searchKeywords].join(' '));return(!f.category||p.category===f.category)&&(!f.materials.length||f.materials.some(m=>p.materials.includes(m)))&&p.price>=f.min&&p.price<=f.max&&searchable.includes(query)})}
 function FilterFields({value,onChange,onReset,showReset}:{value:Filters;onChange:(f:Filters)=>void;onReset?:()=>void;showReset?:boolean}){return <div className="filter-stack">
  <fieldset><legend>Category</legend><label><span><input type="radio" checked={!value.category} onChange={()=>onChange({...value,category:''})}/> All Products</span><small>{products.length}</small></label>{categories.map(c=><label key={c}><span><input type="radio" checked={value.category===c} onChange={()=>onChange({...value,category:c})}/> {c}</span><small>{products.filter(p=>p.category===c).length}</small></label>)}</fieldset>
  <fieldset><legend>Material</legend>{materials.map(m=><label key={m}><span><input type="checkbox" checked={value.materials.includes(m)} onChange={()=>onChange({...value,materials:value.materials.includes(m)?value.materials.filter(x=>x!==m):[...value.materials,m]})}/> {m}</span><small>{products.filter(p=>p.materials.includes(m)).length}</small></label>)}</fieldset>
