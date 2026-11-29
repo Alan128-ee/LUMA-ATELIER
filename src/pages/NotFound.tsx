@@ -1,0 +1,1 @@
+import{Link}from'react-router-dom';export function NotFound(){return<main className="not-found section"><p className="eyebrow">404</p><h1>Page not found</h1><p>The piece or page you’re looking for isn’t here.</p><Link className="button" to="/shop">Browse the collection</Link></main>}

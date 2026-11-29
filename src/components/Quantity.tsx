@@ -1,0 +1,1 @@
+export function Quantity({value,onChange}:{value:number;onChange:(n:number)=>void}){return<div className="quantity" aria-label="Quantity"><button disabled={value<=1} onClick={()=>onChange(value-1)} aria-label="Decrease quantity">−</button><span>{value}</span><button disabled={value>=99} onClick={()=>onChange(value+1)} aria-label="Increase quantity">+</button></div>}
